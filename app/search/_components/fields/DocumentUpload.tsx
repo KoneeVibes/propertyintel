@@ -12,6 +12,7 @@ type DocumentUploadProps = {
 export function DocumentUpload({ name, label, hint }: DocumentUploadProps) {
   const {
     control,
+    trigger,
     formState: { errors },
   } = useFormContext();
   const error = errors[name]?.message as string | undefined;
@@ -48,10 +49,12 @@ export function DocumentUpload({ name, label, hint }: DocumentUploadProps) {
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png"
                   className="sr-only"
-                  onBlur={field.onBlur}
                   onChange={(e) => {
                     const picked = e.target.files?.[0];
-                    if (picked) field.onChange(picked);
+                    if (picked) {
+                       field.onChange(picked);
+                       trigger(name);
+                    };
                     e.target.value = "";
                   }}
                 />

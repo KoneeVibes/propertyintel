@@ -11,6 +11,7 @@ import { StepCost } from "./StepCost";
 import { Case } from "@/types/case";
 import { useCase } from "@/hooks/useCase";
 import { StepConfirmation } from "./StepConfirmation";
+import { Loader2 } from "lucide-react";
 
 const steps = [
   {
@@ -110,7 +111,13 @@ export function SearchFlow() {
     setStep((s) => s + 1);
   };
 
-  if (!restored) return;
+  if (!restored) {
+    return (
+      <div className="grid min-h-[70vh] place-items-center">
+        <Loader2 className="size-16 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <FormProvider {...methods}>

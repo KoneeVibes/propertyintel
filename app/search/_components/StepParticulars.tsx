@@ -8,6 +8,7 @@ import orangeCity from "../../../public/orange-city.png";
 import orangeOffice from "../../../public/orange-office.png";
 import city from "../../../public/city.png";
 import { FieldSelect } from "./fields/FieldSelect";
+import { CustomSelect } from "./fields/CustomSelect";
 import { ChoiceGroup } from "./fields/ChoiceGroup";
 import {
   propertyOptions,
@@ -60,7 +61,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
     [locations, selectedState, selectedLga],
   );
   return (
-    <div className="flex flex-col gap-10 px-16 py-19">
+    <div className="flex flex-col gap-10 px-6 py-9 lg:px-16 lg:py-19">
       <div>
         <p className="text-[11px] font-extrabold text-[#464646] uppercase">
           Start a search
@@ -112,7 +113,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
         <p className="text-small mt-3">Where is the property</p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <FieldSelect
+          {/* <FieldSelect
             label="State"
             id="state"
             required
@@ -149,9 +150,44 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
                 {l}
               </option>
             ))}
-          </FieldSelect>
-        </div>
+          </FieldSelect> */}
+          <CustomSelect
+  name="state"
+  label="State"
+  required
+  icon={city}
+  options={states}
+  placeholder="Select state where property is located"
+  onValueChange={() => {
+    setValue("lga", "");
+    setValue("city", "");
+  }}
+/>
 
+<CustomSelect
+  name="lga"
+  label="Local Govt. (LGA)"
+  required
+  icon={city}
+  options={lgas}
+  disabled={!selectedState}
+  placeholder="Select local government where property is located"
+  onValueChange={() => setValue("city", "")}
+/>
+
+
+        </div>
+        <CustomSelect
+  name="city"
+  label="City"
+  required
+  icon={orangeCity}
+  iconTone="accent"
+  options={cities}
+  disabled={!selectedLga}
+  placeholder="Select city where property is located"
+/>
+{/* 
         <FieldSelect
           label="City"
           id="city"
@@ -167,7 +203,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
               {c}
             </option>
           ))}
-        </FieldSelect>
+        </FieldSelect> */}
 
         <FieldInput
           label="Address or description"
@@ -197,7 +233,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
             required
             multiple
             columns={1}
-            exclusiveValue="not-sure"
+            exclusiveValue="Not sure"
             options={titleClaimOptions}
           />
 
@@ -232,7 +268,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
         {...register("createAccount")}
       />
 
-      <Button onClick={onNext} disabled={loading} className="rounded-xl py-7 mb-20">
+      <Button onClick={onNext} disabled={loading} className="rounded-xl py-7 mb-8 lg:mb-20">
        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "See the Price"} 
       </Button>
     </div>

@@ -39,11 +39,11 @@ export function Navbar({items, cta}: NavbarProps) {
 
   return (
     <header className="relative top-0 z-40 border-b border-border  py-3 px-5 sm:px-8 lg:px-22">
-      <div className="flex items-center justify-between lg:justify-start lg:gap-30">
+      <div className="flex items-center justify-between  lg:gap-30">
         <div className="shrink-0">
           <Image src={logo} alt="Property intel logo" />
         </div>
-        <div className="hidden lg:flex items-center gap-30">
+        <div className="hidden lg:flex items-center gap-20">
           <nav className="flex items-center gap-12">
             {items.map((item) => (
               <a
@@ -91,7 +91,7 @@ export function Navbar({items, cta}: NavbarProps) {
         </div>
 
         <nav className="mt-8 flex flex-col">
-          {navItems.map((item) => (
+          {items.map((item) => (
             <a
               key={item.label}
               href={item.href}

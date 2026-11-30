@@ -28,7 +28,7 @@ export function StepConfirmation({
 
 
   return (
-    <div className="flex flex-col gap-3 px-16 py-19">
+    <div className="flex flex-col gap-3 px-6 py-9 lg:px-16 lg:py-19">
       <p className="text-[11px] font-extrabold text-[#464646] uppercase">
         Start a search
       </p>

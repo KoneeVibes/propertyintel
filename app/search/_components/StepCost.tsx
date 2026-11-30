@@ -43,7 +43,7 @@ export function StepCost({ invoiceId, onEdit, onPaid }: StepCostProps) {
     } 
   }
   return (
-    <div className="flex flex-col gap-10 px-16 py-19">
+    <div className="flex flex-col gap-10 px-6 py-9 lg:px-16 lg:py-19">
      <div>
         <p className="font-extraBold text-[#464646] uppercase">Cost Breakdown & Payment</p>
         <p className="font-semibold text-small">Review the service fees and cost breakdown & complete your payment</p>
@@ -100,9 +100,9 @@ export function StepCost({ invoiceId, onEdit, onPaid }: StepCostProps) {
       </div>
 
 
-      <div className="flex items-center gap-22">
-        <Button onClick={onEdit} className="border border-[#DADADA] text-[#414141] py-8 px-48 uppercase" variant="outline">Edit</Button>
-        <Button onClick={handlePay} className="py-8 px-48">{`Pay ${formatNaira(invoice?.totalPayable)}`}</Button>
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:gap-4">
+        <Button onClick={onEdit} className="w-full border border-[#DADADA] text-[#414141] py-6 sm:flex-1 sm:py-8 uppercase" variant="outline">Edit</Button>
+        <Button onClick={handlePay} className="py-6 sm:flex-1 sm:py-8">{`Pay ${formatNaira(invoice?.totalPayable)}`}</Button>
       </div>
     </div>
   );
