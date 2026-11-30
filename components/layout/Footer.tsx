@@ -1,6 +1,8 @@
 import Image from "next/image";
 import logo from "../../public/logo-tranparent.png";
 import Link from "next/link";
+import { CopyrightYear } from "./CopyrightYear";
+import { Suspense } from "react";
 
 export function Footer() {
   return (
@@ -32,7 +34,7 @@ export function Footer() {
 
 
         <div className="border-t border-bg/30 py-5 mt-10 lg:mt-30 ">
-          <p className="text-bg/30">{`© ${new Date().getFullYear()} Capstone Property Intel. All rights reserved`}</p>
+          <p className="text-bg/30"> © <Suspense fallback={null}><CopyrightYear /></Suspense> Capstone Property Intel. All rights reserved</p>
         </div>
     </section>
   );

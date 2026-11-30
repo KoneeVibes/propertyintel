@@ -1,16 +1,16 @@
 import { z } from "zod";
 
-export const propertyTypes = ["land", "building", "commercial"] as const;
+export const propertyTypes = ["Land", "Building", "Commercial"] as const;
 
 export const titleClaims = [
-  "certificate-of-occupancy",
-  "right-of-occupancy",
-  "deed-of-assignment",
-  "power-of-attorney",
-  "not-sure",
+  "Certificate of Occupancy",
+  "Right of Occupancy",
+  "Deed of Assignment",
+  "Power of Attorney",
+  "Not sure",
 ] as const;
 
-export const purposeEnquiry = ["due-diligence", "physical-inspection"];
+export const purposeEnquiry = ["Due Diligence", "Physical Inspection"];
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; 
 const ACCEPTED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
@@ -21,8 +21,7 @@ const documentSchema = z
   .refine(
     (f) => ACCEPTED_TYPES.includes(f.type),
     "Only PDF, JPG, JPEG or PNG files are allowed",
-  )
-  .optional();
+  );
 
 export const searchSchema = z.object({
   applicantName: z.string().min(2, "Applicant's name is required"),
@@ -42,10 +41,10 @@ export const searchSchema = z.object({
   titleClaims: z
     .array(z.enum(titleClaims))
     .min(1, "Select at least one title"),
-  purposeEnquiry: z.array(z.enum(purposeEnquiry))
+  purposeInquiry: z.array(z.enum(purposeEnquiry))
     .min(1, "Select at least one Purpose of Enquiry"),
   surveyPlan: documentSchema,
-  otherDocument: documentSchema,
+  titleDocument: documentSchema,
   createAccount: z.boolean(),
 });
 

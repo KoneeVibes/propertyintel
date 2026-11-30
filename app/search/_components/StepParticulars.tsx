@@ -18,14 +18,47 @@ import { DocumentUpload } from "./fields/DocumentUpload";
 import { CheckboxField } from "./fields/CheckboxField";
 import { useFormContext } from "react-hook-form";
 import { SearchValues } from "@/schemas/search";
+import { useLocation } from "@/hooks/useLocation";
+import { useMemo } from "react";
+import { Loader2 } from "lucide-react";
 
-export function StepParticulars({ onNext }: { onNext: () => void }) {
-   const {
+export function StepParticulars({ onNext, loading }: { onNext: () => void, loading:boolean }) {
+  const {
     register,
     watch,
     setValue,
     formState: { errors },
   } = useFormContext<SearchValues>();
+
+  const { data:locations=[], isLoading } = useLocation();
+  console.log("dt", locations);
+
+  const selectedState = watch("state");
+  const selectedLga = watch("lga");
+  const states = useMemo(
+    () => [...new Set(locations.map((l) => l.state))],
+    [locations],
+  );
+
+  const lgas = useMemo(
+    () => [
+      ...new Set(
+        locations.filter((l) => l.state === selectedState).map((l) => l.lga),
+      ),
+    ],
+    [locations, selectedState],
+  );
+
+  const cities = useMemo(
+    () => [
+      ...new Set(
+        locations
+          .filter((l) => l.state === selectedState && l.lga === selectedLga)
+          .map((l) => l.city),
+      ),
+    ],
+    [locations, selectedState, selectedLga],
+  );
   return (
     <div className="flex flex-col gap-10 px-16 py-19">
       <div>
@@ -85,9 +118,20 @@ export function StepParticulars({ onNext }: { onNext: () => void }) {
             required
             icon={city}
             placeholder="Select state where property is located"
-               error={errors.state?.message}
-        {...register("state")}
-          ></FieldSelect>
+            error={errors.state?.message}
+            {...register("state", {
+              onChange: () => {
+                setValue("lga", "");
+                setValue("city", "");
+              },
+            })}
+          >
+            {states.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </FieldSelect>
 
           <FieldSelect
             label="Local Govt. (LGA)"
@@ -95,9 +139,17 @@ export function StepParticulars({ onNext }: { onNext: () => void }) {
             required
             icon={city}
             placeholder="Select local government where property is located"
-               error={errors.lga?.message}
-        {...register("lga")}
-          ></FieldSelect>
+            error={errors.lga?.message}
+            {...register("lga", {
+              onChange: () => setValue("city", ""),
+            })}
+          >
+            {lgas.map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
+          </FieldSelect>
         </div>
 
         <FieldSelect
@@ -107,11 +159,14 @@ export function StepParticulars({ onNext }: { onNext: () => void }) {
           icon={orangeCity}
           iconTone="accent"
           placeholder="Select city where property is located"
-             error={errors.city?.message}
-        {...register("city")}
+          error={errors.city?.message}
+          {...register("city")}
         >
-          <option value="ikeja">Ikeja</option>
-          <option value="lekki">Lekki</option>
+          {cities.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
         </FieldSelect>
 
         <FieldInput
@@ -165,7 +220,7 @@ export function StepParticulars({ onNext }: { onNext: () => void }) {
           />
           <DocumentUpload
             name="titleDocument"
-            label="Title Deocuments"
+            label="Title Documents"
             hint="C of O, deed, receipts"
           />
         </div>
@@ -177,7 +232,9 @@ export function StepParticulars({ onNext }: { onNext: () => void }) {
         {...register("createAccount")}
       />
 
-      <Button onClick={onNext} className="rounded-xl py-7 mb-20">See the Price</Button>
+      <Button onClick={onNext} disabled={loading} className="rounded-xl py-7 mb-20">
+       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "See the Price"} 
+      </Button>
     </div>
   );
 }

@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Geist } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
+import { QueryProvider } from "@/components/providers/QueryProvider";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal"]
+  style: ["normal"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
-   variable: "--font-plus-sans",
+  variable: "--font-plus-sans",
   subsets: ["latin"],
   weight: ["200", "300", "400", "500", "600", "700", "800"],
-  style: ["normal"]
+  style: ["normal"],
 });
 
 export const metadata: Metadata = {
@@ -26,12 +30,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", inter.variable, plusJakartaSans.variable, "font-sans", geist.variable)}
     >
       <body className="min-h-full flex flex-col">
-        {children}
-        <Footer />
-        </body>
+        <QueryProvider>
+          {children}
+          <Footer />
+        </QueryProvider>
+      </body>
     </html>
   );
 }

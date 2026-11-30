@@ -30,15 +30,16 @@ export function SearchStepper({ steps, current }: SearchStepperProps) {
       <div className="mt-8 flex flex-col gap-4">
         {steps.map((st, index) => {
           const isActive = st.id === current;
+          const isDone = st.id < current;
           const isLast = index === steps.length - 1;
           return (
        
               <div
                 key={st.id}
-                className={`relative border border-[#EAECF0] rounded-xl py-3 px-4 w-74 flex items-center gap-2 ${isActive ? "bg-[#F3F4F6]" : "bg-bg"}`}
+                className={`relative border border-[#EAECF0] rounded-xl py-3 px-4 w-74 flex items-center gap-2 ${isDone ? "bg-[#EFF6FF]" : isActive ? "bg-[#F3F4F6]" : "bg-bg"}`}
               >
                 <div
-                  className={`h-4 w-4 flex items-center justify-center rounded-full ${isActive ? "bg-primary" : "bg-gray-300"}`}
+                  className={`h-4 w-4 flex items-center justify-center rounded-full ${(isActive || isDone) ? "bg-primary" : "bg-gray-300"}`}
                 >
                   <Check size={11} className="text-bg" />
                 </div>
