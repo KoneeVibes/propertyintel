@@ -33,7 +33,7 @@ export function Hero() {
               <span>Start a search</span>
               <ChevronRight size={16} />
             </ButtonLink>
-            <Button variant="outline">Track an existing search</Button>
+            <ButtonLink href="/track" variant="outline" >Track an existing search</ButtonLink>
           </div>
         </div>
 

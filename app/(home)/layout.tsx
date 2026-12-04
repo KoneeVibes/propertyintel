@@ -5,7 +5,7 @@ const homeNav = [
   { label: "How it works", href: "/#howItWorks" },
   { label: "Legal consultancy", href: "/#legalConsultancy" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Track a search", href: "#trackSearch" },
+  { label: "Track a search", href: "/track" },
 ];
 
 export default function HomeLayout({
