@@ -19,7 +19,7 @@ export function Footer() {
             <div className="flex flex-col gap-2">
               <Link href="/search" className="text-bg/30">Start a search</Link>
               <Link href="/track" className="text-bg/30">Track a search</Link>
-              <Link href="/" className="text-bg/30">Further consultancy</Link>
+              <Link href="/contact" className="text-bg/30">Further consultancy</Link>
             </div>
           </div>
 
@@ -27,7 +27,7 @@ export function Footer() {
              <p className="text-bg">Contact</p>
              <div className="flex flex-col gap-4">
               <p className="text-bg/30">info@propertyIntel.ng</p>
-               <p className="text-bg/30">Abuja, Nigeria</p>
+               <p className="text-bg/30">Abuja FCT & Uyo, Akwa Ibom</p>
              </div>
           </div>
         </div>

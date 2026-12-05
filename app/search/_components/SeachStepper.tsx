@@ -13,7 +13,7 @@ type SearchStepperProps = {
 
 export function SearchStepper({ steps, current }: SearchStepperProps) {
   return (
-    <div className="bg-[#F8FAFB] px-6 py-9 lg:px-12 lg:py-18 rounded-xl shadow-sm">
+    <div className="bg-[#F8FAFB] px-6 py-9 lg:px-10 lg:py-18 rounded-xl shadow-sm">
       <div className="text-[20px] text-[#0D333B] font-semibold max-w-42.5">
         Let&apos;s look closer
         <span className="text-[20px] text-primary font-semibold">

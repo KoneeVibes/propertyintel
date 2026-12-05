@@ -121,9 +121,9 @@ export function SearchFlow() {
 
   return (
     <FormProvider {...methods}>
-      <div className="grid lg:grid-cols-[404px_1fr]">
+      <div className="grid lg:grid-cols-[394px_1fr]">
         <SearchStepper steps={steps} current={step} />
-        <div>
+        <div className="min-w-0">
           {step === 1 && <StepParticulars onNext={next} loading={isPending} />}
           {step === 2 && (
             <StepCost
@@ -134,7 +134,7 @@ export function SearchFlow() {
           )}
           {step === 3 && (
             <StepConfirmation
-              trackingId={caseInfo?.trackingId}
+              trackingId={caseInfo?.trackingId ?? ""}
               email={methods.getValues("email")}
             />
           )}

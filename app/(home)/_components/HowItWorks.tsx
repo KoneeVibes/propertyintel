@@ -26,7 +26,7 @@ export function HowItWorks() {
   ];
   return (
     <section
-      className="bg-tint px-5 py-8 sm:px-8 lg:p-22 mt-10"
+      className="bg-tint px-5 sm:px-8 lg:px-22 section-y"
       id="howItWorks"
     >
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 ">

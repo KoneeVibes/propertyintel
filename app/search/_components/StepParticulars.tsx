@@ -61,7 +61,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
     [locations, selectedState, selectedLga],
   );
   return (
-    <div className="flex flex-col gap-10 px-6 py-9 lg:px-16 lg:py-19">
+    <div className="flex flex-col gap-10 px-6 py-9 lg:px-22 lg:py-19">
       <div>
         <p className="text-[11px] font-extrabold text-[#464646] uppercase">
           Start a search

@@ -8,12 +8,22 @@ const STATUS_COPY: Record<string, { title: string; message: string }> = {
   submitted: {
     title: "Case submitted",
     message: "Your case has been successfully submitted",
-  },
+  },  
   "payment-validated": {
     title: "Payment confirmed",
     message: "Your payment has been received and confirmed",
   },
 };
+
+function getStatusCopy(status: string, note?: string | null) {
+  const known = STATUS_COPY[status];
+  if (known) return known;
+
+  return {
+    title: status.replace(/[-_]/g, " "),
+    message: note?.trim() || "Your case status has been updated",
+  };
+}
 
 type StepConfirmationProps = {
     trackingId: string;
@@ -71,7 +81,7 @@ export function StepConfirmation({
           </div>
         ) : (
           data?.statusHistory.map((h) => {
-            const copy = STATUS_COPY[h.status];
+            const copy = getStatusCopy(h.status, h.note);
             return (
               <div key={h.changedAt + h.status} className="border-b border-black py-6 first:pt-0">
                 <p className="text-xs text-[#6A6A6A]">{new Date(h.changedAt).toLocaleString()}</p>
@@ -85,7 +95,7 @@ export function StepConfirmation({
         )}
 
         <div className="bg-bg rounded-xl p-10 text-surface my-11 border border-[#dadada]">
-          Want to track your case at your own pace? Sign up on the PropertyIntel mobile app using {email ?? "your email"} to access your case and follow its progress.
+          Want to track your case at your own pace? Sign up on the PropertyIntel mobile app using <span className="break-all">{email ?? "your email"}</span> to access your case and follow its progress.
         </div>
 
         <Button className="uppercase w-full py-7">Download mobile app</Button>

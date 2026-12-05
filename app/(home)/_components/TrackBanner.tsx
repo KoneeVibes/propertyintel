@@ -5,7 +5,7 @@ import tracker from "../../../public/tracker.png";
 
 export function TrackBanner() {
   return (
-    <section className="px-5 py-8 sm:px-8 lg:px-22 relative w-full overflow-hidden bg-[#0029D3]">
+    <section className="px-5 section-y sm:px-8 lg:px-22 relative w-full overflow-hidden bg-[#0029D3]">
       <div className="absolute inset-x-0 bottom-0 h-34 sm:h-80 lg:inset-0 lg:h-auto">
         <Image
           src={tracker}

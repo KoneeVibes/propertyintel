@@ -6,7 +6,7 @@ import { CostSkeleton } from "./CostSkeleton";
 import { usePayment } from "@/hooks/usePayment";
 
 type StepCostProps = {
-  invoiceId: string;
+  invoiceId?: string;
   onPaid: () => void;
   onEdit: () => void;
 }
@@ -102,7 +102,7 @@ export function StepCost({ invoiceId, onEdit, onPaid }: StepCostProps) {
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:gap-4">
         <Button onClick={onEdit} className="w-full border border-[#DADADA] text-[#414141] py-6 sm:flex-1 sm:py-8 uppercase" variant="outline">Edit</Button>
-        <Button onClick={handlePay} className="py-6 sm:flex-1 sm:py-8">{`Pay ${formatNaira(invoice?.totalPayable)}`}</Button>
+        <Button onClick={handlePay} disabled={isPending || !invoice} className="py-6 sm:flex-1 sm:py-8"> {invoice ? `Pay ${formatNaira(invoice.totalPayable)}` : "Pay"}</Button>
       </div>
     </div>
   );

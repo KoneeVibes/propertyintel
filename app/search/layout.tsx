@@ -15,6 +15,7 @@ export default function SearchLayout({
       <Navbar
         items={searchNav}
         cta={{ label: "Track a search", href: "/track" }}
+        paddingClassName="pl-6 pr-5 sm:pr-8 lg:pl-10 lg:pr-22"
       />
       {children}
     </>

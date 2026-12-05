@@ -11,7 +11,7 @@ export function LegalConsultancy() {
   ];
   return (
     <section
-      className="px-5 py-8 mt-10 mb-6 sm:px-8 lg:px-22 lg:mt-18 lg:mb-10"
+      className="px-5 section-y sm:px-8 lg:px-22"
       id="legalConsultancy"
     >
       <div className="grid grid-cols-1 gap-13 lg:gap-25 lg:grid-cols-[4fr_6fr]">

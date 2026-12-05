@@ -2,7 +2,7 @@ import { Accordion } from "@/components/ui/Accordion";
 
 const faqs = [
   {
-    question: "Is a property search instant?",
+    question: "What do I need to start a property search?",
     answer:
       "Enter its location and details, then upload a survey plan or title documents if available.",
   },
@@ -25,7 +25,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="px-5 py-8 sm:px-8 lg:px-22 mt-15 lg:mt-25 mb-15">
+    <section className="px-5 section-y sm:px-8 lg:px-22">
       <div className="grid grid-cols-1 gap-10 md:grid-cols-[4fr_6fr]">
         <div>
           <p className="text-meta font-bold uppercase text-[#B1B1B1]">

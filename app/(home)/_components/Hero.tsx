@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="grid grid-cols-1 items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-2 lg:py-0 lg:pl-19 lg:pr-0">
+    <section className="grid grid-cols-1 items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-2 lg:py-0 lg:pl-22 lg:pr-0">
       <div className="flex flex-col gap-10 lg:gap-30">
         <div className="flex flex-col gap-8 lg:gap-10">
           <div className="flex flex-col gap-6  lg:gap-8 ">

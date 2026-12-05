@@ -20,9 +20,10 @@ type NavItem = {label: string, href: string};
 type NavbarProps = {
   items: NavItem[];
   cta: NavItem;
+    paddingClassName?: string;
 }
 
-export function Navbar({items, cta}: NavbarProps) {
+export function Navbar({items, cta, paddingClassName = "px-5 sm:px-8 lg:px-22",}: NavbarProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export function Navbar({items, cta}: NavbarProps) {
   }, [open]);
 
   return (
-    <header className="relative top-0 z-40 border-b border-border  py-3 px-5 sm:px-8 lg:px-22">
+    <header className={`relative top-0 z-40 border-b border-border  py-3 ${paddingClassName}` }>
       <div className="flex items-center justify-between  lg:gap-30">
         <div className="shrink-0">
           <Image src={logo} alt="Property intel logo" />

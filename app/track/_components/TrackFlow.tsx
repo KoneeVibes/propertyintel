@@ -8,11 +8,11 @@ export function TrackFlow() {
 
 
   return (
-      <div className="grid lg:grid-cols-[404px_1fr]">
+      <div className="grid lg:grid-cols-[394px_1fr]">
         <TrackStepper />
-        <div>
+       
           <TrackSearch />
-        </div>
+     
       </div>
   );
 }

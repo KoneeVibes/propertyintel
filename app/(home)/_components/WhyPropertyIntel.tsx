@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export function WhyPropertyIntel() {
   return (
-    <section className="px-5 py-8 sm:px-8 lg:px-22 lg:py-16" id="whyPropertyIntel">
+    <section className="px-5 sm:px-8 lg:px-22 section-y" id="whyPropertyIntel">
       <div className="relative mx-auto max-w-475 overflow-hidden rounded-[28px] bg-[#0A7CFF]">
            <div className="absolute inset-x-0 top-0 h-70 sm:h-80 lg:inset-0 lg:h-auto">
         <Image

@@ -211,6 +211,13 @@
   padding-block: clamp(3rem, 10vw, 5rem);
 }
 
+@utility section-y {
+  padding-block: 6rem;
+  @media (min-width: 1024px) {
+    padding-block: 8rem;
+  }
+}
+
 @utility meta {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
