@@ -23,7 +23,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://propertyintel-78bgwrwbm-deztinis-projects.vercel.app/"), 
+  metadataBase: new URL("https://propertyintel-eta.vercel.app/"), 
   title: {
     default: "PropertyIntel | Property Due Diligence in Nigeria",
     template: "%s | PropertyIntel",

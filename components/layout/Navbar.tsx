@@ -42,7 +42,7 @@ export function Navbar({items, cta, paddingClassName = "px-5 sm:px-8 lg:px-22",}
     <header className={`relative top-0 z-40 border-b border-border  py-3 ${paddingClassName}` }>
       <div className="flex items-center justify-between  lg:gap-30">
         <div className="shrink-0">
-          <Image src={logo} alt="Property intel logo" />
+          <Image src={logo} alt="Property intel logo" priority />
         </div>
         <div className="hidden lg:flex items-center gap-20">
           <nav className="flex items-center gap-12">

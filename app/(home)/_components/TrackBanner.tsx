@@ -9,6 +9,7 @@ export function TrackBanner() {
       <div className="absolute inset-x-0 bottom-0 h-34 sm:h-80 lg:inset-0 lg:h-auto">
         <Image
           src={tracker}
+          priority
           alt=""
           fill
           sizes="100vw"

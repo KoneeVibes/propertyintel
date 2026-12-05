@@ -9,7 +9,7 @@ export function Footer() {
     <section className="px-5 pt-12 sm:px-8 sm:pt-14 lg:px-22 lg:pt-18 bg-[#180B91]">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-20">
           <div className="flex flex-col gap-4">
-            <Image src={logo} alt="" />
+            <Image src={logo} priority alt="" />
             <p className="text-bg/30 max-w-72">Property due diligence and legal guidance in Nigeria.</p>
           </div>
 

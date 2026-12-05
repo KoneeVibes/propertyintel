@@ -18,6 +18,7 @@ export function LegalConsultancy() {
         <div className="relative min-h-72 sm:min-h-96 lg:min-h-80 overflow-hidden rounded-xl">
           <Image
             src={legal}
+            priority
             alt=""
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"

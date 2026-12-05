@@ -48,7 +48,7 @@ export function ContactInfo() {
             
           >
             <div className="w-15 rounded-lg p-2 flex items-center justify-center" style={{ backgroundColor: item.iconBg }}>
-            <Image src={item.icon} alt={item.infoType} className="h-10 w-10" />
+            <Image src={item.icon} priority alt={item.infoType} className="h-10 w-10" />
             </div>
             <h3 className="font-bold font-plus text-[#131313] text-h3">{item.infoType}</h3>
             <p className="font-plus text-[18px] ">{item.content}</p>
