@@ -12,6 +12,7 @@ import { Case } from "@/types/case";
 import { useCase } from "@/hooks/useCase";
 import { StepConfirmation } from "./StepConfirmation";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 const steps = [
   {
@@ -79,16 +80,13 @@ export function SearchFlow() {
     JSON.stringify({
       ...v,
       surveyPlan: v.surveyPlan && [v.surveyPlan.name, v.surveyPlan.size],
-      titleDocument: v.titleDocument && [v.titleDocument, v.titleDocument.size],
+      titleDocument: v.titleDocument && [v.titleDocument.name, v.titleDocument.size],
     });
 
   const next = async () => {
     if (step === 1) {
       const valid = await methods.trigger();
-      if (!valid) {
-        console.log("validation errors", methods.formState.errors);
-        return;
-      }
+      if (!valid) return;
 
       const values = methods.getValues();
       const snap = snapshot(values);
@@ -104,7 +102,7 @@ export function SearchFlow() {
         setSubmitted(snap);
         setStep(2);
       } catch (err) {
-        console.log(err);
+  
       }
       return;
     }

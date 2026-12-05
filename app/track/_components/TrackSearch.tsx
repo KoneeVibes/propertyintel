@@ -9,8 +9,9 @@ import { TrackResult } from "./TrackResult";
 
 export function TrackSearch() {
   const [trackingId, setTrackingId] = useState<string>();
+  const [inputError, setInputError] = useState<string | null>(null);
 
-  const { data, isLoading, isSuccess, isError, refetch } = useCaseTracking(
+  const { data, isLoading, isSuccess, refetch } = useCaseTracking(
     trackingId,
     { poll: false },
   );
@@ -18,12 +19,19 @@ export function TrackSearch() {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const raw = new FormData(e.currentTarget).get("trackingId");
-    const id = String(raw ?? "").trim().toUpperCase();
-    if (!id) return;
+    const id = String(raw ?? "")
+      .trim()
+      .toUpperCase();
+    if (!id) {
+      setInputError("Please enter your tracking ID.");
+      return;
+    }
 
-    if (id === trackingId) refetch(); 
+    if (id === trackingId) refetch();
     else setTrackingId(id);
   };
+
+
 
   return (
     <div className="px-6 py-9 lg:px-22 lg:py-19">
@@ -33,14 +41,13 @@ export function TrackSearch() {
         </p>
         <div className="border border-b border-[#D8DFD4] my-4" />
 
-      
-            <h3 className="text-h3 text-black font-bold">
-              Provide Search tracking ID
-            </h3>
-            <p className="mt-4 max-w-180 text-base text-[#5A5A5A] sm:text-[18px] mb-5">
-              Enter a valid tracking ID. We check it against known registered inquiries on record
-            </p>
-       
+        <h3 className="text-h3 text-black font-bold">
+          Provide Search tracking ID
+        </h3>
+        <p className="mt-4 max-w-180 text-base text-[#5A5A5A] sm:text-[18px] mb-5">
+          Enter a valid tracking ID. We check it against known registered
+          inquiries on record
+        </p>
       </div>
 
       {isSuccess ? (
@@ -77,7 +84,9 @@ export function TrackSearch() {
             <label htmlFor="trackingId" className="text-small text-black">
               Tracking ID
             </label>
-            <div className="flex items-center gap-2 rounded-xl border border-[#E8E8E8] bg-bg px-5">
+            <div
+              className={`flex items-center gap-2 rounded-xl border bg-bg px-5 ${inputError ? "border-red-500" : "border-[#E8E8E8]"}`}
+            >
               <Search size={16} className="shrink-0" />
               <input
                 id="trackingId"
@@ -85,9 +94,12 @@ export function TrackSearch() {
                 placeholder="e.g. PI-BRUG5W2M"
                 autoComplete="off"
                 className="w-full bg-transparent py-4 text-sm outline-none"
+                onChange={() => setInputError(null)}
               />
             </div>
-          
+            {inputError && (
+              <p className="text-small text-red-500">{inputError}</p>
+            )}
           </div>
 
           {isLoading ? (
@@ -101,4 +113,4 @@ export function TrackSearch() {
       )}
     </div>
   );
-} 
+}

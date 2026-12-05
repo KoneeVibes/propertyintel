@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import emailjs from "@emailjs/browser";
 import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 const FieldError = ({ message }: { message?: string }) =>
   message ? <p className="mt-1 text-small text-red-500">{message}</p> : null;
@@ -48,11 +49,15 @@ export function ContactForm() {
         },
         process.env.NEXT_PUBLIC_PUBLIC_KEY!,
       );
-      setStatus("success");
+        toast.success("Message sent!", {
+      description: "We'll get back to you soon.",
+    });
       reset();
     } catch (err) {
-      setStatus("error");
-      console.error(err);
+       toast.error("Message not sent", {
+      description: "Something went wrong. Please try again.",
+    });
+
     }
   };
 
@@ -64,7 +69,7 @@ export function ContactForm() {
   }, [status]);
 
   return (
-    <div className="w-full max-w-120">
+    <div className="w-full min-w-0 md:max-w-3xl  lg:max-w-120">
       <div className="flex flex-col gap-4 lg:gap-10">
         <h2 className="text-h2 text-[#131313]">Get in touch</h2>
         <p className="font-plus">
@@ -158,16 +163,7 @@ export function ContactForm() {
           )}
         </Button>
 
-        {status === "success" && (
-          <p className="text-center text-green-600">
-            Message sent! We’ll get back to you soon.
-          </p>
-        )}
-        {status === "error" && (
-          <p className="text-center text-red-500">
-            Something went wrong. Please try again.
-          </p>
-        )}
+       
       </form>
     </div>
   );
