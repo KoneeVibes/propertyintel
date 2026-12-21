@@ -11,7 +11,7 @@ export const titleClaimOptions: ChoiceOption[] = [
   { value: "Right of Occupancy", label: "Right of occupancy" },
   { value: "Deed of Assignment", label: "Deed of Assignment" },
   { value: "Power of Attorney", label: "Power of Attorney" },
-  { value: "Not sure", label: "Not sure / seller hasn't said" },
+  { value: "Not sure / seller hasn't said", label: "Not sure / seller hasn't said" },
 ];
 
 
