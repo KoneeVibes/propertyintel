@@ -15,6 +15,9 @@ export const titleClaimOptions: ChoiceOption[] = [
 ];
 
 
+
+
+
 export const enquiryOptions: ChoiceOption[] = [
   { value: "Due Diligence", label: "Due Diligence", hint: "Verify ownership and property documents" },
   { value: "Physical Inspection", label: "Physical Inspection", hint: "Verify the property's physical condition and details" },

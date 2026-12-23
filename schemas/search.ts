@@ -7,12 +7,13 @@ export const titleClaims = [
   "Right of Occupancy",
   "Deed of Assignment",
   "Power of Attorney",
-  "Not sure",
+  "Not sure / seller hasn't said",
 ] as const;
 
 export const purposeEnquiry = ["Due Diligence", "Physical Inspection"];
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; 
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILES = 5;
 const ACCEPTED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
 
 const documentSchema = z
@@ -22,6 +23,11 @@ const documentSchema = z
     (f) => ACCEPTED_TYPES.includes(f.type),
     "Only PDF, JPG, JPEG or PNG files are allowed",
   );
+
+const documentsSchema = z
+  .array(documentSchema)
+  .min(1, "Upload at least one document")
+  .max(MAX_FILES, `You can upload up to ${MAX_FILES} files`);
 
 export const searchSchema = z.object({
   applicantName: z.string().min(2, "Applicant's name is required"),
@@ -38,13 +44,12 @@ export const searchSchema = z.object({
   city: z.string().min(1, "Select a city"),
   address: z.string().min(5, "Add an address or description"),
   propertyType: z.enum(propertyTypes, { message: "Select a property type" }),
-  titleClaims: z
-    .array(z.enum(titleClaims))
-    .min(1, "Select at least one title"),
-  purposeInquiry: z.array(z.enum(purposeEnquiry))
+  titleClaims: z.array(z.enum(titleClaims)).min(1, "Select at least one title"),
+  purposeInquiry: z
+    .array(z.enum(purposeEnquiry))
     .min(1, "Select at least one Purpose of Enquiry"),
-  surveyPlan: documentSchema,
-  titleDocument: documentSchema,
+  surveyPlan: documentsSchema,
+  titleDocument: documentsSchema,
   createAccount: z.boolean(),
 });
 

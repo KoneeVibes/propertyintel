@@ -39,7 +39,7 @@ export function StepCost({ invoiceId, onEdit, onPaid }: StepCostProps) {
       }
      })
     } catch(err) {
-      console.error(err);
+     
     } 
   }
   return (
