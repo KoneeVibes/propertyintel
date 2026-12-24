@@ -19,8 +19,8 @@ export async function addCase(values: SearchValues): Promise<Case> {
   values.purposeInquiry.forEach((p) => fd.append("inquiryPurpose", p));
   values.titleClaims.forEach((t) => fd.append("propertyTitleType", t));
 
-  fd.append("propertySurveyPlan", values.surveyPlan);
-  fd.append("propertyTitleDocument", values.titleDocument);
+  values.surveyPlan.forEach((f) => fd.append("propertySurveyPlan", f));
+  values.titleDocument.forEach((f) => fd.append("propertyTitleDocument", f));
 
   const { data } = await api.post<CaseResponse>("/case", fd);
   if (data.status !== "success") {

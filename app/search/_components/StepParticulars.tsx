@@ -32,7 +32,6 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
   } = useFormContext<SearchValues>();
 
   const { data:locations=[], isLoading } = useLocation();
-  console.log("dt", locations);
 
   const selectedState = watch("state");
   const selectedLga = watch("lga");
@@ -113,44 +112,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
         <p className="text-small mt-3">Where is the property</p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {/* <FieldSelect
-            label="State"
-            id="state"
-            required
-            icon={city}
-            placeholder="Select state where property is located"
-            error={errors.state?.message}
-            {...register("state", {
-              onChange: () => {
-                setValue("lga", "");
-                setValue("city", "");
-              },
-            })}
-          >
-            {states.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </FieldSelect>
-
-          <FieldSelect
-            label="Local Govt. (LGA)"
-            id="lga"
-            required
-            icon={city}
-            placeholder="Select local government where property is located"
-            error={errors.lga?.message}
-            {...register("lga", {
-              onChange: () => setValue("city", ""),
-            })}
-          >
-            {lgas.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </FieldSelect> */}
+      
           <CustomSelect
   name="state"
   label="State"
@@ -187,23 +149,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
   disabled={!selectedLga}
   placeholder="Select city where property is located"
 />
-{/* 
-        <FieldSelect
-          label="City"
-          id="city"
-          required
-          icon={orangeCity}
-          iconTone="accent"
-          placeholder="Select city where property is located"
-          error={errors.city?.message}
-          {...register("city")}
-        >
-          {cities.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </FieldSelect> */}
+
 
         <FieldInput
           label="Address or description"
@@ -233,7 +179,7 @@ export function StepParticulars({ onNext, loading }: { onNext: () => void, loadi
             required
             multiple
             columns={1}
-            exclusiveValue="Not sure"
+            exclusiveValue="Not sure / seller hasn't said"
             options={titleClaimOptions}
           />
 

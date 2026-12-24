@@ -12,6 +12,7 @@ import { Case } from "@/types/case";
 import { useCase } from "@/hooks/useCase";
 import { StepConfirmation } from "./StepConfirmation";
 import { Loader2 } from "lucide-react";
+import { useRef } from "react";
 import { toast } from "sonner";
 
 const steps = [
@@ -30,6 +31,7 @@ export function SearchFlow() {
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const { mutateAsync, isPending } = useCase();
+  const leaveTimer = useRef<number | undefined>(undefined);
 
   const methods = useForm<SearchValues>({
     resolver: zodResolver(searchSchema),
@@ -45,28 +47,37 @@ export function SearchFlow() {
       propertyType: undefined,
       titleClaims: [],
       purposeInquiry: [],
-      createAccount: true,
-      surveyPlan: undefined,
-      titleDocument: undefined,
+      createAccount: false,
+      surveyPlan: [],
+      titleDocument: [],
     },
   });
 
   useEffect(() => {
     try {
+      const [nav] = performance.getEntriesByType(
+        "navigation",
+      ) as PerformanceNavigationTiming[];
       const saved = sessionStorage.getItem("search-flow");
-      if (saved) {
+
+      if (saved && nav?.type === "reload") {
         const { step: s, caseInfo: c, submitted: sub } = JSON.parse(saved);
         if (c?.invoiceId && s >= 2) {
+         
           setCaseInfo(c);
           setStep(s);
           setSubmitted(sub ?? null);
         }
+      } else {
+        sessionStorage.removeItem("search-flow");
       }
     } catch {
       sessionStorage.removeItem("search-flow");
     }
     setRestored(true);
   }, []);
+
+  useEffect(() => () => sessionStorage.removeItem("search-flow"), []);
 
   useEffect(() => {
     if (!restored || !caseInfo) return;
@@ -76,17 +87,34 @@ export function SearchFlow() {
     );
   }, [step, caseInfo, submitted, restored]);
 
+  useEffect(() => {
+    window.clearTimeout(leaveTimer.current);
+
+    return () => {
+      leaveTimer.current = window.setTimeout(() => {
+        sessionStorage.removeItem("search-flow");
+        methods.reset();
+        setStep(1);
+        setCaseInfo(null);
+        setSubmitted(null);
+      }, 0);
+    };
+  }, [methods]);
+
   const snapshot = (v: SearchValues) =>
     JSON.stringify({
       ...v,
-      surveyPlan: v.surveyPlan && [v.surveyPlan.name, v.surveyPlan.size],
-      titleDocument: v.titleDocument && [v.titleDocument.name, v.titleDocument.size],
+      surveyPlan: v.surveyPlan?.map((f) => [f.name, f.size]),
+      titleDocument: v.titleDocument?.map((f) => [f.name, f.size]),
     });
 
   const next = async () => {
     if (step === 1) {
       const valid = await methods.trigger();
-      if (!valid) return;
+      if (!valid) {
+       
+        return;
+      }
 
       const values = methods.getValues();
       const snap = snapshot(values);
@@ -102,7 +130,6 @@ export function SearchFlow() {
         setSubmitted(snap);
         setStep(2);
       } catch (err) {
-  
       }
       return;
     }
